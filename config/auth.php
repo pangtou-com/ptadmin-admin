@@ -24,7 +24,10 @@ declare(strict_types=1);
 // 前台使用 web guard，模型与身份服务由 Core 提供。
 return [
     'defaults' => ['guard' => 'web', 'passwords' => 'users'],
-    'guards' => ['web' => ['driver' => 'session', 'provider' => 'users']],
+    'guards' => [
+        'web' => ['driver' => 'session', 'provider' => 'users'],
+        'ptadmin' => ['driver' => 'ptadmin-session'],
+    ],
     'providers' => ['users' => ['driver' => 'eloquent', 'model' => \PTAdmin\User\Models\User::class]],
     'passwords' => [
         'users' => [
