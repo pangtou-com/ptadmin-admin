@@ -4,7 +4,9 @@
 
 仓库只负责 Laravel 应用入口、运行目录、宿主路由与扩展位置；后台认证、权限、Schema、插件生命周期、安装向导和已构建 Admin Shell 统一由 `ptadmin/core` 提供。这里不重复维护 Core 实现，也不再依赖历史 `ptadmin/admin`、`ptadmin/addon`、`ptadmin/schema` 或 Easy 包。
 
-当前基础壳版本为 `v0.13.0`，依赖 `ptadmin/core:^0.13.0`，锁定 Core `v0.13.0`，配套官方 Shell `0.13.1`，支持版本检查、安全公告以及符合条件的 Core 和 Shell 在线更新。官方版本目录通过固定 HTTPS 接口读取，无需配置发行签名公钥。运行基线为 PHP `>=8.2 <9.0`、Laravel `>=12.68 <13.0`，不延续历史 Admin 内核的版本或旧运行环境支持。
+当前基础壳版本为 `v0.13.1`，依赖 `ptadmin/core:^0.13.1`，锁定 Core `v0.13.1`，配套官方 Shell `0.13.1`，支持版本检查、安全公告以及符合条件的 Core 和 Shell 在线更新。官方版本目录通过固定 HTTPS 接口读取，无需配置发行签名公钥。运行基线为 PHP `>=8.2 <9.0`、Laravel `>=12.68 <13.0`，不延续历史 Admin 内核的版本或旧运行环境支持。
+
+0.13.1 修复 Composer 包发现提前创建私有运行目录导致 Web 安装权限不足的问题；目录改为实际写入时创建，沿用 Shell 0.13.1，无新增迁移。历史 root 属主目录需部署人员修正属主，升级不自动更改权限。
 
 0.13.0 新增 ptadmin Guard 和 AdminAuth 统一用户、角色与权限入口，支持 anyRole、hasPerm；同步导航可编辑规则和外链 view 授权，配套 Shell 0.13.1 直接新标签页打开外链。已有宿主必须显式增加 ptadmin-session Guard 配置，备份后执行迁移与资源同步；CMS 0.3.0 等仅声明兼容 Core 0.12.x 的插件须先升级至兼容版本。
 
@@ -15,7 +17,7 @@
 ## 创建应用
 
 ```bash
-composer create-project ptadmin/admin your-project-name "0.13.0"
+composer create-project ptadmin/admin your-project-name "0.13.1"
 cd your-project-name
 ```
 
