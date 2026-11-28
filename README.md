@@ -55,7 +55,7 @@ cd your-project-name
 
 创始人可在后台“系统信息 → 版本与更新”检查版本。有更高的兼容版本且环境允许时，点击“更新至 X.Y.Z”，确认后在任务中心查看进度。Core 更新前须完成数据库备份；更新期间应用会进入维护状态，成功后刷新后台。
 
-Core 在线更新需要可执行的 PHP CLI、Composer 和相应目录写权限。可通过 `PTADMIN_UPDATE_PHP_BINARY`、`PTADMIN_COMPOSER_PATH` 指定服务器已有程序路径。Git/CI 交付、自定义 Shell 或受限环境继续使用项目部署流程，不通过调整权限或版本号绕过检查。
+官方完整安装包包含生产 vendor，无需 Composer 或 Node。保持官方依赖基线的项目使用完整包或精确来源补丁在线更新，需要 Unix PHP CLI、ZIP、进程能力及目录写权限；`PTADMIN_UPDATE_PHP_BINARY` 指定 PHP 路径。修改依赖后使用页面提供的 Composer 命令。Git/CI 交付、自定义 Shell 或受限环境继续使用项目部署流程，不通过调整权限或版本号绕过检查。
 
 本版安装的是 Core 正式包携带的 Shell `0.13.1`，包含新版系统信息界面、官网维护和版本详情入口，并仅在存在安全公告时显示提醒。安装产物与官方 Shell 构建包使用同一文件摘要，避免宿主预览已更新而新安装仍使用旧界面。重新安装最新版后，没有更高版本时不显示更新按钮；验证升级流程须使用更高的正式目标版本。
 
@@ -67,3 +67,5 @@ composer test
 ```
 
 安装完成前，Provider、路由和业务构造函数不得读取业务数据库。安装状态只由 `storage/app/ptadmin/install/` 中的文件状态管理；应用业务代码应继续遵守这一启动边界。
+
+完整安装与升级产物由 `scripts/build-release.php` 在干净正式标签上构建。打包机需要 Composer，生成 install/full 和可选精确来源 patch；用户运行期间不调用 Composer。参见聚合工作区 `ptadmin-docs/reference/official-application-packages.md`。
