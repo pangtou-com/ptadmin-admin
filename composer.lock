@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "1cca4980f2e903010f6cd58cc947b234",
+    "content-hash": "d7399d6f4893a7dd9aae386d042d1b6f",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -3385,16 +3385,16 @@
         },
         {
             "name": "ptadmin/core",
-            "version": "v0.14.3",
+            "version": "v0.14.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/pangtou-com/ptadmin-core.git",
-                "reference": "db75bc2f88363ccb66a6986b6f0501c0e94d369c"
+                "reference": "bf12d6a94a18b472267e2664fa64a0927dff73f0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/pangtou-com/ptadmin-core/zipball/db75bc2f88363ccb66a6986b6f0501c0e94d369c",
-                "reference": "db75bc2f88363ccb66a6986b6f0501c0e94d369c",
+                "url": "https://api.github.com/repos/pangtou-com/ptadmin-core/zipball/bf12d6a94a18b472267e2664fa64a0927dff73f0",
+                "reference": "bf12d6a94a18b472267e2664fa64a0927dff73f0",
                 "shasum": ""
             },
             "require": {
@@ -3442,9 +3442,9 @@
             "description": "PTAdmin core package with Admin, Addon, Schema and Core runtime.",
             "support": {
                 "issues": "https://github.com/pangtou-com/ptadmin-core/issues",
-                "source": "https://github.com/pangtou-com/ptadmin-core/tree/v0.14.3"
+                "source": "https://github.com/pangtou-com/ptadmin-core/tree/v0.14.4"
             },
-            "time": "2026-11-29T01:27:07+00:00"
+            "time": "2026-11-29T13:31:31+00:00"
         },
         {
             "name": "ralouphie/getallheaders",
