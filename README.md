@@ -4,7 +4,11 @@
 
 仓库只负责 Laravel 应用入口、运行目录、宿主路由与扩展位置；后台认证、权限、Schema、插件生命周期、安装向导和已构建 Admin Shell 统一由 `ptadmin/core` 提供。这里不重复维护 Core 实现，也不再依赖历史 `ptadmin/admin`、`ptadmin/addon`、`ptadmin/schema` 或 Easy 包。
 
-当前基础壳版本为 `v0.14.4`，依赖 `ptadmin/core:^0.14.4`，锁定 Core `v0.14.4`，配套官方 Shell `0.14.2`，支持版本检查、安全公告以及符合条件的 Core 和 Shell 在线更新。官方版本目录通过固定 HTTPS 接口读取，无需配置发行签名公钥。运行基线为 PHP `>=8.2 <9.0`、Laravel `>=12.68 <13.0`，不延续历史 Admin 内核的版本或旧运行环境支持。
+当前基础壳版本为 `v0.15.1`，依赖 `ptadmin/core:^0.15.1`，锁定 Core `v0.15.1`，配套官方 Shell `0.15.1`，支持版本检查、安全公告以及符合条件的 Core 和 Shell 在线更新。官方版本目录通过固定 HTTPS 接口读取，无需配置发行签名公钥。运行基线为 PHP `>=8.2 <9.0`、Laravel `>=12.68 <13.0`，不延续历史 Admin 内核的版本或旧运行环境支持。
+
+0.15.1 修复新建模型时插件设计流程被命名空间过滤的问题，先选择设计流程，再自动确定其命名空间；后端同步校验设计流程权限。交付配套 Shell 0.15.1，无新增数据库迁移，并提供从正式 0.15.0 构建升级的精确来源补丁。
+
+0.15.0 支持插件安装、插件更新和 Core 更新中的 Schema 变更确认续行，修复首次安装失败后的续装、表前缀误冲突和更新诊断丢失。
 
 0.14.4 修复 Windows 路径匹配、主题及插件模板指令加载和安装流异常提示。官网交付完整安装包和 full 升级包，用户安装和后台更新无需 Composer；同时提供从官方 0.14.3 构建升级的精确来源 patch。未修改依赖的标准 Composer 安装可主动核验当前版本完整包，首次后台更新使用 full 并切换为生产依赖。后台 Core 更新仍要求 Unix 进程环境，Windows 或自定义依赖项目按 Composer 部署流程更新。部署后执行 `php artisan view:clear`，使用视图预编译时重新运行 `php artisan view:cache`；本版无新增迁移。
 
@@ -19,7 +23,7 @@
 ## 创建应用
 
 ```bash
-composer create-project ptadmin/admin your-project-name "0.14.4"
+composer create-project ptadmin/admin your-project-name "0.15.1"
 cd your-project-name
 ```
 
