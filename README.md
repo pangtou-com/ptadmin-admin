@@ -4,9 +4,9 @@
 
 仓库只负责 Laravel 应用入口、运行目录、宿主路由与扩展位置；后台认证、权限、Schema、插件生命周期、安装向导和已构建 Admin Shell 统一由 `ptadmin/core` 提供。这里不重复维护 Core 实现，也不再依赖历史 `ptadmin/admin`、`ptadmin/addon`、`ptadmin/schema` 或 Easy 包。
 
-当前基础壳版本为 `v0.16.0`，依赖 `ptadmin/core:^0.16.0`，锁定 Core `v0.16.0`，配套官方 Shell `0.15.2`，支持版本检查、安全公告以及符合条件的 Core 和 Shell 在线更新。官方版本目录通过固定 HTTPS 接口读取，无需配置发行签名公钥。运行基线为 PHP `>=8.2 <9.0`、Laravel `>=12.68 <13.0`，不延续历史 Admin 内核的版本或旧运行环境支持。
+当前基础壳版本为 `v0.16.1`，依赖 `ptadmin/core:^0.16.1`，锁定 Core `v0.16.1`，配套官方 Shell `0.15.3`，支持版本检查、安全公告以及符合条件的 Core 和 Shell 在线更新。官方版本目录通过固定 HTTPS 接口读取，无需配置发行签名公钥。运行基线为 PHP `>=8.2 <9.0`、Laravel `>=12.68 <13.0`，不延续历史 Admin 内核的版本或旧运行环境支持。
 
-0.16.0 支持公开配置指令通过 `escape=false` 原样输出可信 HTML，默认仍转义，保留公开和敏感字段限制。配套 Shell 0.15.2 修复授权工作台重复提示；无新增数据库迁移，提供从正式 0.15.1 构建升级的精确来源补丁。
+0.16.1 批量加载授权关联数据与角色来源，移除历史元数据兼容读取；配套 Shell 0.15.3 取消“其他操作”分组。新增授权元数据迁移，升级前备份数据库；CMS 废弃权限清理由 CMS 插件新版本独立交付。官方完整包与从 0.16.0 构建升级的补丁使用相同 Core 和 Shell。
 
 0.15.1 修复新建模型时插件设计流程被命名空间过滤的问题，先选择设计流程，再自动确定其命名空间；后端同步校验设计流程权限。交付配套 Shell 0.15.1，无新增数据库迁移，并提供从正式 0.15.0 构建升级的精确来源补丁。
 
@@ -25,7 +25,7 @@
 ## 创建应用
 
 ```bash
-composer create-project ptadmin/admin your-project-name "0.16.0"
+composer create-project ptadmin/admin your-project-name "0.16.1"
 cd your-project-name
 ```
 
