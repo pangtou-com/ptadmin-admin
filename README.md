@@ -4,7 +4,9 @@
 
 仓库只负责 Laravel 应用入口、运行目录、宿主路由与扩展位置；后台认证、权限、Schema、插件生命周期、安装向导和已构建 Admin Shell 统一由 `ptadmin/core` 提供。这里不重复维护 Core 实现，也不再依赖历史 `ptadmin/admin`、`ptadmin/addon`、`ptadmin/schema` 或 Easy 包。
 
-当前基础壳版本为 `v0.16.1`，依赖 `ptadmin/core:^0.16.1`，锁定 Core `v0.16.1`，配套官方 Shell `0.15.3`，支持版本检查、安全公告以及符合条件的 Core 和 Shell 在线更新。官方版本目录通过固定 HTTPS 接口读取，无需配置发行签名公钥。运行基线为 PHP `>=8.2 <9.0`、Laravel `>=12.68 <13.0`，不延续历史 Admin 内核的版本或旧运行环境支持。
+当前基础壳版本为 `v0.16.2`，依赖 `ptadmin/core:^0.16.2`，锁定 Core `v0.16.2`，配套官方 Shell `0.15.4`，支持版本检查、安全公告以及符合条件的 Core 和 Shell 在线更新。官方版本目录通过固定 HTTPS 接口读取，无需配置发行签名公钥。运行基线为 PHP `>=8.2 <9.0`、Laravel `>=12.68 <13.0`，不延续历史 Admin 内核的版本或旧运行环境支持。
+
+0.16.2 批量读取菜单、Schema 引用及字典选项，减少资源同步和树排序查询。新建模型时，Shell 和 Core 均按设计流程确定命名空间。
 
 0.16.1 批量加载授权关联数据与角色来源，移除历史元数据兼容读取；配套 Shell 0.15.3 取消“其他操作”分组。新增授权元数据迁移，升级前备份数据库；CMS 废弃权限清理由 CMS 插件新版本独立交付。官方完整包与从 0.16.0 构建升级的补丁使用相同 Core 和 Shell。
 
@@ -25,7 +27,7 @@
 ## 创建应用
 
 ```bash
-composer create-project ptadmin/admin your-project-name "0.16.1"
+composer create-project ptadmin/admin your-project-name "0.16.2"
 cd your-project-name
 ```
 
