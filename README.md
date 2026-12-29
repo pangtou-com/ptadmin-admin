@@ -4,7 +4,9 @@
 
 仓库只负责 Laravel 应用入口、运行目录、宿主路由与扩展位置；后台认证、权限、Schema、插件生命周期、安装向导和已构建 Admin Shell 统一由 `ptadmin/core` 提供。这里不重复维护 Core 实现，也不再依赖历史 `ptadmin/admin`、`ptadmin/addon`、`ptadmin/schema` 或 Easy 包。
 
-当前基础壳版本为 `v0.17.2`，依赖 `ptadmin/core:^0.17.2`，锁定 Core `v0.17.2`，配套官方 Shell `0.16.1`，支持版本检查、安全公告以及符合条件的 Core 和 Shell 在线更新。官方版本目录通过固定 HTTPS 接口读取，无需配置发行签名公钥。运行基线为 PHP `>=8.2 <9.0`、Laravel `>=12.68 <13.0`，不延续历史 Admin 内核的版本或旧运行环境支持。
+当前基础壳版本为 `v0.18.0`，依赖 `ptadmin/core:^0.18.0`，锁定 Core `v0.18.0`，配套官方 Shell `0.17.0`，支持版本检查、安全公告以及符合条件的 Core 和 Shell 在线更新。官方版本目录通过固定 HTTPS 接口读取，无需配置发行签名公钥。运行基线为 PHP `>=8.2 <9.0`、Laravel `>=12.68 <13.0`，不延续历史 Admin 内核的版本或旧运行环境支持。
+
+0.18.0 配套统一授权接口和数据范围编辑器。宿主和插件可注册会员验证、角色、任职和授权策略。已有权限中间件可继续使用，自定义查询仍需应用数据范围。从 0.17.2 升级无需新增迁移。
 
 0.17.2 修复资源同步误停用后台配置的问题。手工升级前备份数据库并保留原 `resources/config.*.json`，先执行 `php artisan migrate --force` 添加配置定义来源，再执行 `php artisan ptadmin:sync`。旧配置的值和启停状态保持不变。遇到同名来源冲突时先核对原始定义，历史误停项需单独确认后恢复。
 
@@ -35,7 +37,7 @@
 ## 创建应用
 
 ```bash
-composer create-project ptadmin/admin your-project-name "0.17.2"
+composer create-project ptadmin/admin your-project-name "0.18.0"
 cd your-project-name
 ```
 
@@ -75,7 +77,7 @@ cd your-project-name
 
 官方完整安装包包含生产 vendor，无需 Composer 或 Node。保持官方依赖基线的项目使用完整包或精确来源补丁在线更新，需要 Unix PHP CLI、ZIP、进程能力及目录写权限；`PTADMIN_UPDATE_PHP_BINARY` 指定 PHP 路径。修改依赖后使用页面提供的 Composer 命令。Git/CI 交付、自定义 Shell 或受限环境继续使用项目部署流程，不通过调整权限或版本号绕过检查。
 
-本版安装的是 Core 正式包携带的 Shell `0.16.1`，包含依赖基线和更新资格说明、完整包与补丁更新进度，以及自定义依赖的 Composer 指引。安装产物与官方 Shell 构建包使用同一文件摘要，避免宿主预览已更新而新安装仍使用旧界面。重新安装最新版后，没有更高版本时不显示更新按钮。验证升级流程须使用更高的正式目标版本。
+本版安装的是 Core 正式包携带的 Shell `0.17.0`，包含依赖基线和更新资格说明、完整包与补丁更新进度，以及自定义依赖的 Composer 指引。安装产物与官方 Shell 构建包使用同一文件摘要，避免宿主预览已更新而新安装仍使用旧界面。重新安装最新版后，没有更高版本时不显示更新按钮。验证升级流程须使用更高的正式目标版本。
 
 ## 开发与测试
 
