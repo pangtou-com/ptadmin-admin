@@ -4,7 +4,21 @@
 
 仓库只负责 Laravel 应用入口、运行目录、宿主路由与扩展位置；后台认证、权限、Schema、插件生命周期、安装向导和已构建 Admin Shell 统一由 `ptadmin/core` 提供。这里不重复维护 Core 实现，也不再依赖历史 `ptadmin/admin`、`ptadmin/addon`、`ptadmin/schema` 或 Easy 包。
 
-当前基础壳版本为 `v0.19.0`，依赖 `ptadmin/core:^0.19.0`，锁定 Core `v0.19.0`，配套官方 Shell `0.17.1`，支持版本检查、安全公告以及符合条件的 Core 和 Shell 在线更新。官方版本目录通过固定 HTTPS 接口读取，无需配置发行签名公钥。运行基线为 PHP `>=8.2 <9.0`、Laravel `>=12.68 <13.0`，不延续历史 Admin 内核的版本或旧运行环境支持。
+当前基础壳版本为 `v0.20.0`，依赖 `ptadmin/core:^0.20.0`，锁定 Core `v0.20.0`，配套官方 Shell `0.18.0`，支持版本检查、安全公告以及符合条件的 Core 和 Shell 在线更新。官方版本目录通过固定 HTTPS 接口读取，无需配置发行签名公钥。运行基线为 PHP `>=8.2 <9.0`、Laravel `>=12.68 <13.0`，不延续历史 Admin 内核的版本或旧运行环境支持。
+
+0.20.0 配套 Shell 0.18.0。通知场景、渠道与内置模板改由代码注册，数据库保存模板覆盖、消息、接收人和投递记录。历史模板及其启停状态保留。旧 `biz_key` 不转换为事件幂等键。
+
+从 0.19.0 升级前，请核对扩展兼容性，暂停通知写入并备份应用和整库。更新依赖后先执行 `php artisan migrate --force`，移除旧场景表和渠道表。已安装论坛的站点需随后更新论坛至 0.5.0，转换有回执的历史接收人。同步 Shell，执行 `php artisan ptadmin:sync` 和 `php artisan runtime:cache`，重启常驻进程，复核收件箱后恢复写入。非空通知表不支持直接回滚，迁移后回退需同时恢复整库和配套代码。
+
+从 0.19.0 升级时，首次 `php artisan ptadmin:sync` 可能因旧资源仍引用已移除的字段而返回非零状态。备份后核对变更清单，确认两项资源都由业务迁移维护（`migration_owner=domain`），且通知表迁移已成功。只对实际列出且已核对的通知草稿执行以下命令，再重新同步。遇到其他资源变更请单独检查。
+
+```bash
+php artisan schema:publish admin.notification_messages --force
+php artisan schema:publish admin.notification_templates --force
+php artisan ptadmin:sync
+```
+
+通过官方在线更新的站点在原任务中核对并确认 Schema 变更，等待同步完成。首次安装没有这两项旧资源，无需强制发布。
 
 0.19.0 使用集中注册的 Core 服务提供者，Laravel 自动发现唯一入口 `PTAdmin\Providers\PTAdminServiceProvider`。旧类已移除，手工登记过入口的项目请先改为新类名或恢复包自动发现。从 0.18.1 升级无需新增迁移。更新依赖后通过宿主 `post-autoload-dump` 脚本重建包发现缓存，同步 Shell 0.17.1 并重启常驻进程。
 
@@ -41,7 +55,7 @@
 ## 创建应用
 
 ```bash
-composer create-project ptadmin/admin your-project-name "0.19.0"
+composer create-project ptadmin/admin your-project-name "0.20.0"
 cd your-project-name
 ```
 
@@ -81,7 +95,7 @@ cd your-project-name
 
 官方完整安装包包含生产 vendor，无需 Composer 或 Node。保持官方依赖基线的项目使用完整包或精确来源补丁在线更新，需要 Unix PHP CLI、ZIP、进程能力及目录写权限；`PTADMIN_UPDATE_PHP_BINARY` 指定 PHP 路径。修改依赖后使用页面提供的 Composer 命令。Git/CI 交付、自定义 Shell 或受限环境继续使用项目部署流程，不通过调整权限或版本号绕过检查。
 
-本版安装的是 Core 正式包携带的 Shell `0.17.1`，包含依赖基线和更新资格说明、完整包与补丁更新进度，以及自定义依赖的 Composer 指引。安装产物与官方 Shell 构建包使用同一文件摘要，避免宿主预览已更新而新安装仍使用旧界面。重新安装最新版后，没有更高版本时不显示更新按钮。验证升级流程须使用更高的正式目标版本。
+本版安装的是 Core 正式包携带的 Shell `0.18.0`，包含依赖基线和更新资格说明、完整包与补丁更新进度，以及自定义依赖的 Composer 指引。安装产物与官方 Shell 构建包使用同一文件摘要，避免宿主预览已更新而新安装仍使用旧界面。重新安装最新版后，没有更高版本时不显示更新按钮。验证升级流程须使用更高的正式目标版本。
 
 ## 开发与测试
 
