@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "f1fe6fd84b16324a81955ebc4b6eed38",
+    "content-hash": "3461f695fc01ec8397ed6f13e24e3082",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -3370,16 +3370,16 @@
         },
         {
             "name": "ptadmin/core",
-            "version": "v0.18.1",
+            "version": "v0.19.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/pangtou-com/ptadmin-core.git",
-                "reference": "3b46974a8efb253a1aec434ed2b9e3387aabd9e9"
+                "reference": "77aa757c0da39d72f189ead9d7fa362a7478d129"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/pangtou-com/ptadmin-core/zipball/3b46974a8efb253a1aec434ed2b9e3387aabd9e9",
-                "reference": "3b46974a8efb253a1aec434ed2b9e3387aabd9e9",
+                "url": "https://api.github.com/repos/pangtou-com/ptadmin-core/zipball/77aa757c0da39d72f189ead9d7fa362a7478d129",
+                "reference": "77aa757c0da39d72f189ead9d7fa362a7478d129",
                 "shasum": ""
             },
             "require": {
@@ -3402,7 +3402,7 @@
             "extra": {
                 "laravel": {
                     "providers": [
-                        "PTAdmin\\Core\\Providers\\PTAdminServiceProvider"
+                        "PTAdmin\\Providers\\PTAdminServiceProvider"
                     ]
                 }
             },
@@ -3427,9 +3427,9 @@
             "description": "PTAdmin core package with Admin, Addon, Schema and Core runtime.",
             "support": {
                 "issues": "https://github.com/pangtou-com/ptadmin-core/issues",
-                "source": "https://github.com/pangtou-com/ptadmin-core/tree/v0.18.1"
+                "source": "https://github.com/pangtou-com/ptadmin-core/tree/v0.19.0"
             },
-            "time": "2026-12-29T07:37:08+00:00"
+            "time": "2026-12-29T08:31:46+00:00"
         },
         {
             "name": "ralouphie/getallheaders",
